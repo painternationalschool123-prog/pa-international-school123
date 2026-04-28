@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>P A International School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0b1f3a;
+      --gold: #c9982a;
+      --gold-light: #f0c94a;
+      --cream: #fdf8ef;
+      --white: #ffffff;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --border: #e8e0d0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(11,31,58,0.97);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      height: 70px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nav-logo .crest {
+      width: 42px; height: 42px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 800; font-size: 14px;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+    .nav-logo span {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600; font-size: 15px;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none; font-size: 13.5px;
+      font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--navy) !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--gold-light); color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding-top: 70px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,152,42,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at -10% 50%, rgba(201,152,42,0.08) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,152,42,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,152,42,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; padding: 0 6vw;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: center;
+    }
+    .hero-left { animation: fadeUp 0.9s ease both; }
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase; padding: 6px 16px;
+      border-radius: 2px; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 5vw, 68px);
+      font-weight: 800; color: var(--white);
+      line-height: 1.1; margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      font-size: 17px; color: rgba(255,255,255,0.65);
+      line-height: 1.75; max-width: 480px; margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-weight: 700; font-size: 14px;
+      text-decoration: none; letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-weight: 500; font-size: 14px;
+      text-decoration: none; letter-spacing: 0.04em;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .hero-right {
+      animation: fadeUp 0.9s 0.2s ease both;
+      display: flex; justify-content: center;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,152,42,0.25);
+      border-radius: 12px;
+      padding: 40px 36px;
+      width: 100%; max-width: 360px;
+      position: relative;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; top: -1px; left: 40px; right: 40px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px; font-weight: 800; color: var(--gold);
+    }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; letter-spacing: 0.05em; }
+    .stat-divider { border: none; border-top: 1px solid rgba(201,152,42,0.15); grid-column: 1/-1; }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 90px 6vw; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px; display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 46px); font-weight: 800;
+      color: var(--navy); line-height: 1.15; margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 16.5px; color: var(--muted); line-height: 1.7; max-width: 560px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 70px;
+      align-items: center; margin-top: 50px;
+    }
+    .about-image {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a60 100%);
+      border-radius: 10px;
+      height: 400px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .about-image::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+      background: var(--gold);
+    }
+    .about-image-inner {
+      text-align: center; color: var(--white);
+    }
+    .school-crest-lg {
+      width: 100px; height: 100px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .school-crest-lg span {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800; font-size: 28px; color: var(--navy);
+    }
+    .about-image-inner h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 600;
+    }
+    .about-image-inner p { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 6px; }
+    .about-text .values { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+    .value-item {
+      padding: 20px;
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 6px 6px 0;
+    }
+    .value-item h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .value-item p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ── PROGRAMS ── */
+    #programs { background: var(--cream); }
+    .programs-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 50px; }
+    .programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .program-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 36px 28px;
+      position: relative; overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .program-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(11,31,58,0.1); }
+    .program-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .program-card:hover::after { transform: scaleX(1); }
+    .prog-icon {
+      width: 52px; height: 52px;
+      background: rgba(201,152,42,0.12);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; margin-bottom: 20px;
+    }
+    .program-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; font-weight: 700; color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .program-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .prog-ages {
+      display: inline-block; margin-top: 18px;
+      background: var(--cream); border-radius: 20px;
+      padding: 5px 14px; font-size: 12px; color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ── WHY US ── */
+    #why { background: var(--navy); }
+    #why .section-title { color: var(--white); }
+    #why .section-sub { color: rgba(255,255,255,0.55); }
+    .why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 28px; margin-top: 50px; }
+    .why-item {
+      text-align: center; padding: 36px 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,152,42,0.18);
+      border-radius: 10px;
+      transition: background 0.3s;
+    }
+    .why-item:hover { background: rgba(201,152,42,0.08); }
+    .why-icon {
+      font-size: 38px; margin-bottom: 16px;
+    }
+    .why-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px; color: var(--white); margin-bottom: 10px;
+    }
+    .why-item p { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--cream); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; margin-top: 50px; }
+    .contact-card {
+      background: var(--white); border-radius: 10px;
+      padding: 36px 28px; text-align: center;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    .contact-card:hover { box-shadow: 0 12px 30px rgba(11,31,58,0.08); }
+    .contact-icon { font-size: 36px; margin-bottom: 16px; }
+    .contact-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .contact-card a, .contact-card p {
+      font-size: 14px; color: var(--muted); text-decoration: none; line-height: 1.6;
+    }
+    .contact-card a:hover { color: var(--gold); }
+    .contact-map {
+      grid-column: 1 / -1; margin-top: 10px;
+      background: linear-gradient(135deg, var(--navy), #1a3a60);
+      border-radius: 10px; height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.4); font-size: 14px;
+    }
+
+
+    
+    /* ── FOOTER ── */
+    footer {
+      background: #060f1e;
+      color: rgba(255,255,255,0.55);
+      padding: 50px 6vw 28px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; color: var(--white); margin-bottom: 12px;
+    }
+    .footer-brand p { font-size: 13.5px; line-height: 1.75; max-width: 300px; }
+    .footer-col h4 {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13.5px; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: 1200px; margin: 24px auto 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; flex-wrap: wrap; gap: 10px;
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--navy); }
+    #gallery .section-title { color: var(--white); }
+    #gallery .section-sub { color: rgba(255,255,255,0.55); }
+
+    .gallery-filters {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin: 28px 0 36px;
+    }
+    .filter-btn {
+      padding: 8px 22px; border-radius: 30px;
+      border: 1.5px solid rgba(201,152,42,0.4);
+      background: transparent;
+      color: rgba(255,255,255,0.6);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: all 0.22s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--gold); border-color: var(--gold);
+      color: var(--navy); font-weight: 700;
+    }
+
+    /* Masonry grid */
+    .gallery-grid {
+      columns: 3; column-gap: 16px;
+    }
+    .gallery-item {
+      break-inside: avoid; margin-bottom: 16px;
+      border-radius: 10px; overflow: hidden;
+      position: relative; cursor: pointer;
+      border: 1px solid rgba(201,152,42,0.15);
+      display: block;
+    }
+    /* ─────────────────────────────────────────────
+       YOUR IMAGES GO INSIDE EACH .gallery-item DIV
+       They will fill the card automatically.
+    ───────────────────────────────────────────── */
+    .gallery-item img {
+      width: 100%; display: block;
+      transition: transform 0.4s ease;
+      border-radius: 10px;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    /* Hover caption overlay */
+    .gallery-caption {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,31,58,0.88) 0%, transparent 55%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 16px;
+      border-radius: 10px;
+    }
+    .gallery-item:hover .gallery-caption { opacity: 1; }
+    .gallery-caption .cap-title {
+      color: var(--white); font-size: 14px; font-weight: 600;
+    }
+    .gallery-caption .cap-tag {
+      display: inline-block; margin-top: 5px;
+      background: var(--gold); color: var(--navy);
+      font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      align-self: flex-start;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(6,15,30,0.95);
+      align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      position: relative; max-width: 880px; width: 92%;
+    }
+    .lightbox-inner img {
+      width: 100%; border-radius: 10px;
+      border: 2px solid rgba(201,152,42,0.3);
+    }
+    .lb-close {
+      position: absolute; top: -15px; right: -15px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--gold); border: none;
+      font-size: 16px; font-weight: 800; cursor: pointer;
+      color: var(--navy); display: flex; align-items: center; justify-content: center;
+    }
+
+    @media (max-width: 900px) { .gallery-grid { columns: 2; } }
+    @media (max-width: 500px) { .gallery-grid { columns: 1; } }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-content, .about-grid { grid-template-columns: 1fr; }
+      .programs-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .programs-grid, .why-grid, .stat-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">
+      <img src="logo.jpg" alt="School Logo" style="width:42px; height:42px; object-fit:cover; border-radius:50%;">
+      <span>P A International<br>School</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-tag">Excellence in International Education</div>
+        <h1>Shaping <span>Tomorrow's</span> Global Leaders</h1>
+        <p>P A International School provides a world-class education that nurtures curiosity, builds character, and prepares students for an interconnected world.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Get In Touch</a>
+          <a href="#programs" class="btn-outline">Explore Programs</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="stat-grid">
+            <div class="stat-item">
+              <div class="stat-num">75+</div>
+              <div class="stat-label">Students Enrolled</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">20+</div>
+              <div class="stat-label">Expert Teachers</div>
+            </div>
+            <hr class="stat-divider"/>
+            <div class="stat-item">
+              <div class="stat-num">2+</div>
+              <div class="stat-label">Years of Excellence</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">95%</div>
+              <div class="stat-label">Graduate Success</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <span class="section-label">Who We Are</span>
+      <h2 class="section-title">A Legacy of Academic<br>Excellence</h2>
+      <div class="about-grid">
+        <div class="about-image">
+          <div class="about-image-inner">
+           <img src="logo.jpg" alt="School Logo" style="width:100px; height:100px; object-fit:cover; border-radius:50%; margin-bottom:16px;"> 
+            <h3>P A International School</h3>
+            <p>Together we grow, together we learn</p>
+          </div>
+        </div>
+        <div class="about-text">
+          <p class="section-sub">P A International School is a premier institution dedicated to holistic education. We combine rigorous academics with cultural enrichment, sports, and creative arts to develop well-rounded individuals who are ready to take on global challenges.</p>
+          <p style="font-size:15px; color:var(--muted); line-height:1.75; margin-top:16px;">Our international curriculum, bilingual environment, and diverse community create a unique space where students from all backgrounds learn, grow, and thrive together.</p>
+          <div class="values">
+            <div class="value-item">
+              <h4>🎓 Academic Rigour</h4>
+              <p>Internationally benchmarked curriculum challenging every learner.</p>
+            </div>
+            <div class="value-item">
+              <h4>🌍 Global Mindset</h4>
+              <p>Preparing students for a connected, multicultural world.</p>
+            </div>
+            <div class="value-item">
+              <h4>❤️ Character First</h4>
+              <p>Ethics, integrity and empathy at the heart of all we do.</p>
+            </div>
+            <div class="value-item">
+              <h4>🚀 Innovation</h4>
+              <p>Technology-integrated learning for the 21st century.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <div class="section-inner">
+      <div class="programs-header">
+        <div>
+          <span class="section-label">What We Offer</span>
+          <h2 class="section-title">Our Academic Programs</h2>
+        </div>
+        <p class="section-sub" style="max-width:320px;">From early childhood through secondary education, our programs grow with your child.</p>
+      </div>
+      <div class="programs-grid">
+        <div class="program-card">
+          <div class="prog-icon">🌱</div>
+          <h3>Kindergarten</h3>
+          <p>A nurturing, play-based environment that builds foundational skills in literacy, numeracy, and social development.</p>
+          <span class="prog-ages">Ages 3 – 5</span>
+        </div>
+        <div class="program-card">
+          <div class="prog-icon">📚</div>
+          <h3>Primary School</h3>
+          <p>Engaging, inquiry-based learning that fosters critical thinking and a love for knowledge across all subjects.</p>
+          <span class="prog-ages">Ages 6 – 12</span>
+        </div>
+      
+        <div class="program-card">
+          <div class="prog-icon">🏆</div>
+          <h3>Secondary School</h3>
+          <p>Rigorous preparation for university entrance exams, with specialised tracks in Sciences, Arts, and Commerce.</p>
+          <span class="prog-ages">Ages 13 – 18</span>
+        </div>
+        <div class="program-card">
+          <div class="prog-icon">🎨</div>
+          <h3>Arts & Culture</h3>
+          <p>Music, visual arts, drama, and cultural programmes that develop creativity and self-expression.</p>
+          <span class="prog-ages">All Ages</span>
+        </div>
+        <div class="program-card">
+          <div class="prog-icon">⚽</div>
+          <h3>Sports & Wellness</h3>
+          <p>Comprehensive physical education and competitive sports that build teamwork, discipline, and resilience.</p>
+          <span class="prog-ages">All Ages</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="section-inner">
+      <span class="section-label" style="color:var(--gold-light)">Our Difference</span>
+      <h2 class="section-title">Why Choose P A International?</h2>
+      <p class="section-sub">We go beyond textbooks to create an experience that shapes exceptional human beings.</p>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">🌐</div>
+          <h3>International Curriculum</h3>
+          <p>Globally recognised standards integrated with local context and values.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">👨‍🏫</div>
+          <h3>Expert Educators</h3>
+          <p>Qualified, experienced, and passionate teachers committed to student success.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💻</div>
+          <h3>Modern Facilities</h3>
+          <p>State-of-the-art classrooms, labs, libraries, and sports facilities.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🤝</div>
+          <h3>Safe Community</h3>
+          <p>A secure, inclusive, and welcoming environment for every student.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       GALLERY SECTION
+  ════════════════════════════════════════════════════════ -->
+  <section id="gallery">
+    <div class="section-inner">
+      <span class="section-label" style="color:var(--gold-light)">Our Moments</span>
+      <h2 class="section-title">School Gallery</h2>
+      <p class="section-sub">A glimpse into life at P A International School — classrooms, events, sports and celebrations.</p>
+
+      <!-- Filter buttons -->
+      <div class="gallery-filters">
+        <button class="filter-btn active" onclick="filterGallery('all',this)">All Photos</button>
+        <button class="filter-btn" onclick="filterGallery('academic',this)">Academic</button>
+        <button class="filter-btn" onclick="filterGallery('sports',this)">Sports</button>
+        <button class="filter-btn" onclick="filterGallery('events',this)">Events</button>
+        <button class="filter-btn" onclick="filterGallery('arts',this)">Arts &amp; Culture</button>
+        <button class="filter-btn" onclick="filterGallery('campus',this)">Campus</button>
+      </div>
+
+      <!-- ═══════════════════════════════════════════════════
+           GALLERY GRID — ADD YOUR IMAGES HERE
+           ───────────────────────────────────────────────────
+           HOW TO ADD A PHOTO:
+           1. Copy one of the <div class="gallery-item"> blocks below
+           2. Replace  src="YOUR-IMAGE-HERE.jpg"  with your image filename
+           3. Change the data-category to: academic | sports | events | arts | campus
+           4. Update the caption title and tag to match the photo
+           ═══════════════════════════════════════════════════ -->
+      <div class="gallery-grid" id="galleryGrid">
+
+        <!-- ★ IMAGE SLOT 1 — replace src with your photo -->
+        <div class="gallery-item" data-category="academic" onclick="openLightbox(this)">
+          <img src="Class05.jpeg" alt="Classroom" style="height:220px; object-fit:cover;">
+          <div class="gallery-caption">
+            <span class="cap-title">Class</span>
+            <span class="cap-tag">Academic</span>
+          </div>
+        </div>
+
+
+        <!-- ★ IMAGE SLOT 4 — replace src with your photo -->
+        <div class="gallery-item" data-category="arts" onclick="openLightbox(this)">
+          <img src="Music.jpeg" alt="Art & Music" style="height:190px; object-fit:cover;">
+          <div class="gallery-caption">
+            <span class="cap-title">Art Exhibition</span>
+            <span class="cap-tag">Arts</span>
+          </div>
+        </div>
+
+        <!-- ★ IMAGE SLOT 5 — replace src with your photo -->
+        <div class="gallery-item" data-category="campus" onclick="openLightbox(this)">
+          <img src="campus.jpeg" alt="Our Campus" style="height:240px; object-fit:cover;">
+          <div class="gallery-caption">
+            <span class="cap-title">Our Campus</span>
+            <span class="cap-tag">Campus</span>
+          </div>
+        </div>
+
+        <!-- ★ IMAGE SLOT 6 — replace src with your photo -->
+        <div class="gallery-item" data-category="academic" onclick="openLightbox(this)">
+          <img src="Kinder.jpeg" alt="Activities" style="height:175px; object-fit:cover;">
+          <div class="gallery-caption">
+            <span class="cap-title"> Activities</span>
+            <span class="cap-tag">Academic</span>
+          </div>
+        </div>
+
+        <!-- ★ IMAGE SLOT 7 — replace src with your photo -->
+        <div class="gallery-item" data-category="events" onclick="openLightbox(this)">
+          <img src="kindergarten.jpg" alt="Egg Farming Day" style="height:210px; object-fit:cover;">
+          <div class="gallery-caption">
+            <span class="cap-title">Playground</span>
+            <span class="cap-tag"> Campus</span>
+          </div>
+        </div>
+
+        <!-- ★ IMAGE SLOT 8 — replace src with your photo -->
+        <div class="gallery-item" data-category="sports" onclick="openLightbox(this)">
+          <img src="playground.jpg" alt="Athletics" style="height:270px; object-fit:cover;">
+          <div class="gallery-caption">
+            <span class="cap-title">Athletics Competition</span>
+            <span class="cap-tag">Academic</span>
+          </div>
+        </div>
+
+        
+
+        <!-- ─── TO ADD MORE PHOTOS, COPY THIS BLOCK: ──────────
+        <div class="gallery-item" data-category="CATEGORY" onclick="openLightbox(this)">
+          <img src="YOUR-IMAGE-HERE.jpg" alt="Description" style="height:200px; object-fit:cover;">
+          <div class="gallery-caption">
+            <span class="cap-title">Your Photo Title</span>
+            <span class="cap-tag">Category</span>
+          </div>
+        </div>
+        ──────────────────────────────────────────────────── -->
+
+      </div>
+      <!-- END GALLERY GRID -->
+
+    </div>
+  </section>
+
+  <!-- Lightbox overlay (opens when you click a photo) -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner">
+      <button class="lb-close" onclick="closeLightbox()">✕</button>
+      <img id="lbImg" src="" alt="Gallery photo"/>
+    </div>
+  </div>
+
+  <script>
+    // Filter gallery by category
+    function filterGallery(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        item.style.display = (cat === 'all' || item.dataset.category === cat) ? 'block' : 'none';
+      });
+    }
+    // Lightbox
+    function openLightbox(item) {
+      const img = item.querySelector('img');
+      document.getElementById('lbImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+  </script>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-sub">We're here to answer all your questions. Reach out anytime.</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <h3>Phone</h3>
+          <a href="tel:+258878712340">+258 87 871 2340</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <h3>Email</h3>
+          <a href="mailto:painternationalschool@gmail.com">painternationalschool@gmail.com</a>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🕐</div>
+          <h3>Office Hours</h3>
+          <p>Mon – Fri: 7:30 AM – 5:30 PM<br>Sat: 9:00 AM – 12:00 PM</p>
+        </div>
+        <div class="contact-map">
+          📍 We are located in Texlom, Matola, Mozambique,
+            Behind WBHO
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h2>P A International School</h2>
+        <p>Dedicated to nurturing young minds and building tomorrow's global citizens through excellence in international education.</p>
+        <p style="margin-top:16px; color:var(--gold)">📞 +258 87 871 2340</p>
+        <p style="color:var(--gold)">✉️ painternationalschool@gmail.com</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#why">Why Choose Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#programs">Kindergarten</a></li>
+          <li><a href="#programs">Primary School</a></li>
+          <li><a href="#programs">Secondary School</a></li>
+          <li><a href="#programs">Arts & Sports</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 P A International School. All rights reserved.</span>
+      <span>Excellence · Integrity · Innovation</span>
+    </div>
+  </footer>
+
+
+
+</body>
+</html>
